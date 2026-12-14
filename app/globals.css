@@ -121,3 +121,24 @@ body {
   from { opacity: 0; transform: translateY(12px); filter: blur(6px); }
   to { opacity: 1; transform: translateY(0); filter: blur(0); }
 }
+
+/* Rebranding page — the loading bar fills up once, then a soft shine runs across it. */
+@keyframes rebrand-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes rebrand-shine {
+  from { left: -35%; }
+  to { left: 110%; }
+}
+.rebrand-fill {
+  transform-origin: left;
+  animation: rebrand-fill 2.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.rebrand-shine {
+  animation: rebrand-shine 2.2s ease-in-out 2.6s infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rebrand-fill, .rebrand-shine { animation: none; }
+  .rebrand-shine { display: none; }
+}
